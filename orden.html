@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+	<title> Restaurante Sabor Original - Ordenar</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+		<img class="logo" src="img/logosabor.png">
+	</header>
+	<nav>
+		<a href="index.html">Inicio</a>
+		<a href="menu.html">Menu</a>
+		<a href="orden.html">Ordena</a>
+		<a href="datos.html">Registro</a>
+	</nav>
+  <br>
+   
+  <style>
+    .button-group {
+      display: grid;
+      grid-template-columns: repeat( auto-fit, minmax(300px, 1fr) );
+      gap: 20px 10px;
+      text-align: center;
+    }
+    .button-group img {
+      width: 200px;
+      height: 200px;
+    }
+    .button-group div{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: solid 1px #111111;
+      margin-inline: 6px;
+      border-radius: 6px;
+      padding: 8px 0px 8px 0px;
+    }
+    .button {
+      display: inline-block;
+      padding: 10px;
+      font-size: 16px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-right: 5px;
+      transition: background-color 0.2s;
+    }
+    .button:hover {
+      background-color: #F5B041;
+      color: #fff;
+    }
+     .button:active {
+      background-color: #e6930f;
+      color: #fff;
+    }
+    #orderSummary{
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+
+  <div id="orderSummary"></div>
+
+  <center><h3><p>¡Realiza tu orden! </p></h3></center>
+  <div id="pizzasGroup" class="button-group">
+    <div>
+      <span>Pupusas de Frijol y queso</span>
+		  <img src="img/pupusas1.jpg">
+      <span>
+        <label for="Pupusa_qty">Cantidad:</label>
+        <input type="number" id="Pupusa_qty" name="Pupusa" min="0" max="25"> 
+      </span>
+      <select id="Pupusa_select" name="Pupusa">
+        <option value="Frijol">Pupusa frijol con queso $0.90</option>
+        <option value="Chicharron">Pupusas Revueltas $0.90</option>
+      </select>
+      <button class="button" id="Pupusa_btn">Agregar</button>
+    </div>
+
+    <div>
+      <span>Yuca Salcochada</span>
+      <img src="img/yuca pescada.jpeg">
+      <span>
+        <label for="Yuca_qty">Cantidad:</label>
+        <input type="number" id="Yuca_qty" name="Yuca" min="0" max="25"> 
+      </span>
+      <select id="Yuca_select" name="Yuca">
+        <option value="Yuca_Chicharron">Yuca Salcochada con Chicharron $2.75</option>
+        <option value="Yuca_Pescadita">Yuca Salcochada con Pescadita $2.50</option>
+      </select>
+      <button class="button" id="Yuca_btn">Agregar</button>
+    </div>
+
+    <div>
+      <span>Chilate y Nuegados</span>
+      <img src="img/Nuegados.jpg">
+      <span>
+        <label for="Chilate_qty">Cantidad:</label>
+        <input type="number" id="Chilate_qty" name="Chilate" min="0" max="25"> 
+      </span>
+      <span>$1.60</span>
+      <button class="button" id="Chilate_btn">Agregar</button>
+    </div>
+
+    <div>
+      <span>Empanadas Leche</span>
+      <img src="img/empanada.webp">
+      <span>
+        <label for="Empanada_qty">Cantidad:</label>
+        <input type="number" id="Empanada_qty" name="Empanada" min="0" max="25"> 
+      </span>
+      <span>$0.70</span>
+      <button class="button" id="Empanada_btn">Agregar</button>
+    </div>
+
+    <div>
+      <span>Tamales de elote</span>
+      <img src="img/tamales.webp">
+      <span>
+        <label for="Tamales_qty">Cantidad:</label>
+        <input type="number" id="Tamales_qty" name="Tamales" min="0" max="25"> 
+      </span>
+      <span>$0.80</span>
+      <button class="button" id="Tamales_btn">Agregar</button>
+    </div>
+
+    <div>
+      <span>Atol de elote</span>
+      <img src="img/atol de elote.webp">
+      <span>
+        <label for="Atol_qty">Cantidad:</label>
+        <input type="number" id="Atol_qty" name="Atol" min="0" max="25"> 
+      </span>
+      <span>$0.80</span>
+      <button class="button" id="Atol_btn">Agregar</button>
+    </div>
+
+    <div>
+      <span>Atol Shuco</span>
+      <img src="img/chuco.webp">
+      <span>
+        <label for="Shuco_qty">Cantidad:</label>
+        <input type="number" id="Shuco_qty" name="Shuco" min="0" max="25"> 
+      </span>
+      <span>$0.85</span>
+      <button class="button" id="Shuco_btn">Agregar</button>
+    </div>
+  </div>
+
+  <br><br>
+  <center><h3><p>Bebidas</p></h3></center>
+  <div id="bebidasPostresGroup" class="button-group">
+    <div>
+      <span>Chocolate</span>
+      <img src="img/chocolate.webp">
+      <span>
+        <label for="Chocolate_qty">Cantidad:</label>
+        <input type="number" id="Chocolate_qty" name="Chocolate" min="0" max="25"> 
+      </span>
+      <span>$1.05</span>
+      <button class="button" id="Chocolate_btn">Agregar</button>
+    </div>
+
+    <div>
+      <span>Café</span>
+      <img src="img/cafe.jpg">
+      <span>
+        <label for="Cafe_qty">Cantidad:</label>
+        <input type="number" id="Cafe_qty" name="Café" min="0" max="25"> 
+      </span>
+      <span>$1.00</span>
+      <button class="button" id="Cafe_btn">Agregar</button>
+    </div>
+
+    <div>
+      <span>Horchata</span>
+      <img src="img/horchata.jpeg">
+      <span>
+        <label for="Horchata_qty">Cantidad:</label>
+        <input type="number" id="Horchata_qty" name="Horchata" min="0" max="25"> 
+      </span>
+      <span>$0.65</span>
+      <button class="button" id="Horchata_btn">Agregar</button>
+    </div>
+  </div>
+
+  <center><h3><p>Elige tu forma de pago</p></h3></center>   
+  <div id="pago" class="button-group">
+    <div>
+      <img src="img/tarjeta de credito.jpg" style="width: 300px; height: 200px;">
+      <button class="button" id="Tarjeta">Tarjeta de credito</button> 
+    </div>
+    <div>
+      <img src="img/dinero.jpg" style="width: 400px; height: 200px;">
+      <button class="button" id="Efectivo">Efectivo</button> 
+    </div>
+  </div>
+
+  <script>
+    const pizzaGroup = document.getElementById('pizzasGroup');
+    const drinksDessertsGroup = document.getElementById('bebidasPostresGroup');
+    const paymentGroup = document.getElementById('pago');
+    const orderSummary = [];
+
+    // PRECIOS DEL MENÚ
+    const comidaPrices = {
+      'Frijol': 0.90,
+      'Chicharron': 0.90,
+      'Yuca_Chicharron': 2.75,
+      'Yuca_Pescadita': 2.50,
+      'Chilate': 1.60,
+      'Empanada': 0.70,
+      'Tamales': 0.80,
+      'Atol': 0.80,
+      'Shuco': 0.85
+    };
+
+    const bebidasPrices = {
+      'Chocolate_btn': 1.05,
+      'Cafe_btn': 1.00,
+      'Horchata_btn': 0.65
+    };
+
+    function getCategoryDisplayName(category) {
+      switch (category) {
+        case 'pizzasGroup': return 'Comida';
+        case 'bebidasPostresGroup': return 'Bebidas';
+        case 'pago': return 'Forma de pago';
+        default: return category;
+      }
+    }
+
+    function handleButtonClick(group, event) {
+      const targetButton = event.target;
+
+      if (targetButton.classList.contains('button')) {
+        const category = group.id;
+        const selection = targetButton.id.replace('_btn','');
+        const quantityInput = targetButton.parentElement.querySelector('input');
+        const quantity = parseInt(quantityInput ? quantityInput.value : 0, 10) || 0;
+
+        const selectElement = targetButton.parentElement.querySelector('select');
+        const selectedSize = selectElement ? selectElement.value : null;
+
+        if (quantity === 0) {
+          const existingItemIndex = orderSummary.findIndex((item) => item.category === category && item.selection === selection);
+          if (existingItemIndex !== -1) {
+            orderSummary.splice(existingItemIndex, 1);
+          }
+        } else {
+          const existingItemIndex = orderSummary.findIndex((item) => item.category === category && item.selection === selection);
+          if (existingItemIndex !== -1) {
+            orderSummary[existingItemIndex].quantity = quantity;
+            orderSummary[existingItemIndex].size = selectedSize;
+          } else {
+            const newItem = {
+              category,
+              selection,
+              quantity,
+              size: selectedSize
+            };
+            orderSummary.push(newItem);
+          }
+        }
+        displayOrderSummary();
+      }
+    }
+
+    function handlePaymentButtonClick(event) {
+      const targetButton = event.target;
+      if (targetButton.classList.contains('button')) {
+        const category = paymentGroup.id;
+        const selection = targetButton.id;
+        const existingItemIndex = orderSummary.findIndex((item) => item.category === category);
+        if (existingItemIndex !== -1) {
+          orderSummary[existingItemIndex].paymentMethod = selection;
+        } else {
+          orderSummary.push({
+            category,
+            paymentMethod: selection,
+          });
+        }
+        displayOrderSummary();
+      }
+    }
+
+    function calculateTotalPrice() {
+      let totalPrice = 0;
+
+      orderSummary.forEach((item) => {
+        if (item.category === 'pizzasGroup') {
+          const comidaPrice = comidaPrices[item.size] || comidaPrices[item.selection] || 0;
+          totalPrice += comidaPrice * item.quantity;
+        } else if (item.category === 'bebidasPostresGroup') {
+          const bebidaPrice = bebidasPrices[item.selection + "_btn"] || bebidasPrices[item.selection] || 0;
+          totalPrice += bebidaPrice * item.quantity;
+        }
+      });
+
+      return totalPrice;
+    }
+
+    function displayOrderSummary() {
+      const summaryContainer = document.getElementById('orderSummary');
+      summaryContainer.innerHTML = '<h3>Orden:</h3>';
+
+      let currentCategory = null;
+
+      orderSummary.forEach((item) => {
+        if (item.category !== currentCategory) {
+          const categoryName = getCategoryDisplayName(item.category);
+          summaryContainer.innerHTML += `<p>------ ${categoryName} ------</p>`;
+          currentCategory = item.category;
+        }
+        if (item.size) {
+          summaryContainer.innerHTML += `<p>${item.quantity} x ${item.selection} (${item.size})</p>`;
+        } else if (item.paymentMethod) {
+          summaryContainer.innerHTML += `<p>${item.paymentMethod}</p>`;
+        } else {
+          summaryContainer.innerHTML += `<p>${item.quantity} x ${item.selection}</p>`;
+        }
+      });
+
+      const totalPrice = calculateTotalPrice();
+      summaryContainer.innerHTML += `<p><strong>Total a pagar: $${totalPrice.toFixed(2)}</strong></p>`;
+    }
+
+    pizzaGroup.addEventListener('click', (event) => handleButtonClick(pizzaGroup, event));
+    drinksDessertsGroup.addEventListener('click', (event) => handleButtonClick(drinksDessertsGroup, event));
+    paymentGroup.addEventListener('click', handlePaymentButtonClick);
+
+    function displayOrderSummaryConfirm() {
+      let orderSummaryText = 'Resumen de la Orden:\n\n';
+
+      orderSummary.forEach((item) => {
+        if (item.category === 'pizzasGroup') {
+          orderSummaryText += `${item.quantity} x ${item.selection} (${item.size})\n`;
+        } else if (item.category === 'bebidasPostresGroup') {
+          orderSummaryText += `${item.quantity} x ${item.selection}\n`;
+        } else if (item.category === 'pago') {
+          orderSummaryText += `Metodo de pago: ${item.paymentMethod}\n`;
+        }
+      });
+
+      const totalPrice = calculateTotalPrice();
+      orderSummaryText += `\nTotal Price: $${totalPrice.toFixed(2)}`;
+
+      const isConfirmed = confirm(orderSummaryText);
+
+      if (isConfirmed) {
+        alert('¡Orden enviada exitosamente!');
+        location.reload();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function showOrderSummary() {
+      displayOrderSummaryConfirm();
+    }
+  </script>
+
+  <br>
+  <center><button class="button" onclick="showOrderSummary()">Realizar orden</button></center>
+  <br>
+  <center><button class="button" onclick="window.location.href='datos.html';" id="Registrarse">Registrate</button></center>
+</body>
+</html>
